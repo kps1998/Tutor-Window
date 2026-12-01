@@ -34,3 +34,20 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: gradle connectedDebugAndroidTest
+      - name: Verify the WebView test ran
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          reports = Path("app/build/outputs/androidTest-results/connected")
+          cases = [
+              case
+              for report in reports.rglob("TEST-*.xml")
+              for case in ElementTree.parse(report).iter("testcase")
+              if case.get("classname", "").endswith(".DirectoryTest")
+              and case.get("name") == "shortlistSurvivesActivityRecreationAndFiltersRespectTheFullHour"
+          ]
+          if not any(all(case.find(state) is None for state in ("skipped", "failure", "error")) for case in cases):
+              raise SystemExit("The WebView instrumentation test did not pass on the emulator.")
+          PY
