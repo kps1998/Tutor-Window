@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson overlap | Tutor Window</title><meta name="description" content="Find a lesson time across time zones and download a calendar event.">
+<link rel="stylesheet" href="lesson.css"><script defer src="overlap.js"></script><script defer src="lesson.js"></script></head>
+<body><main>
+<header><strong class="brand">Tutor Window</strong><h1>Find a lesson time</h1><p>Enter each person’s availability in their local time. Choose a slot that fits the whole lesson, then download a calendar event.</p></header>
+<form id="lesson-form">
+  <div class="options"><label>Lesson title<input id="title" value="Online lesson" maxlength="100" required></label><label>Length in minutes<input type="number" id="duration" min="15" max="480" step="1" value="60" required></label></div>
+  <div id="people"></div>
+  <div class="actions"><button id="add" class="secondary" type="button">Add another person</button><button type="submit">Find overlapping times</button></div>
+  <p id="error" role="alert"></p>
+</form>
+<section id="results" hidden aria-labelledby="results-title">
+<h2 id="results-title">Available slots</h2><p id="summary" role="status"></p>
+<label id="slot-label">Start of lesson<select id="slot"></select></label>
+<ul id="details"></ul><button id="save" type="button">Download calendar event</button>
+<details id="calendar-text"><summary>Calendar text</summary><label>Copy as iCalendar<textarea id="calendar-source" readonly rows="5"></textarea></label></details>
+</section>
+<footer>Times use your browser’s time-zone data. Availability and titles stay on your device.</footer>
+</main></body></html>

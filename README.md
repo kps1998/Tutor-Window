@@ -1,5 +1,13 @@
 # Tutor Window
 
+## Lesson planner
+
+[Open the lesson planner](app/src/main/assets/lesson.html) in a modern browser. Add between two and eight people, choose each person's local date and time zone, and compare full-length lesson slots. Mark a window as ending the next day when it spans midnight. Each suggested time shows in all entered time zones. Download an iCalendar event or copy the calendar text.
+
+The planner uses the browser's time-zone database. If a time occurs twice or does not exist during a daylight-saving transition, it asks you to choose an unambiguous endpoint. It supports one availability window per person. It exports an event you can import and share manually. No account, calendar credentials, tutor marketplace or booking service is required. Run `node overlap.test.cjs` to check the conversion and calendar file.
+
+## Original catalog demonstration
+
 Find a tutor whose weekly schedule covers an **entire** requested session. Filter by subject, start time, length, hourly budget and venue, then keep a device-local shortlist. The Android app and the offline browser demo use the same interface and matching code.
 
 ![Full-session tutor matches and a saved shortlist](docs/preview.png)

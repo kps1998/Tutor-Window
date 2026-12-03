@@ -1,0 +1,18 @@
+const assert = require("node:assert/strict");
+const {localToInstant,findWindows,calendarFile} = require("./app/src/main/assets/overlap.js");
+const utc = (s) => new Date(s).getTime();
+assert.equal(localToInstant("2026-04-05","18:00","Asia/Kolkata"),utc("2026-04-05T12:30Z"));
+assert.throws(()=>localToInstant("2026-02-29","13:00","UTC"),/valid calendar date/);
+assert.throws(()=>localToInstant("2026-03-08","02:30","America/New_York"),/does not exist/);
+assert.throws(()=>localToInstant("2026-11-01","01:30","America/New_York"),/occurs twice/);
+assert.equal(localToInstant("2026-11-01","03:00","America/New_York"),utc("2026-11-01T08:00Z"));
+const a={zone:"Asia/Kolkata",date:"2026-04-05",from:"23:00",to:"01:00",nextDay:true};
+const b={zone:"UTC",date:"2026-04-05",from:"18:00",to:"19:07"};
+assert.deepEqual(findWindows([a,b],60).slots,[utc("2026-04-05T18:00Z"),utc("2026-04-05T18:07Z")]);
+assert.deepEqual(findWindows([a,b],90).slots,[]);
+assert.throws(()=>findWindows([{...a,nextDay:false},b],60),/End time/);
+const cal=calendarFile("é".repeat(70)+", maths;",utc("2026-04-05T18:00Z"),60,"example@tutor-window",utc("2026-04-01T12:00Z"));
+assert.ok(cal.includes("DTSTART:20260405T180000Z\r\nDTEND:20260405T190000Z"));
+assert.ok(cal.replace(/\r\n /g,"").includes("é".repeat(70)+"\\, maths\\;"));
+assert.ok(cal.split("\r\n").every(line=>new TextEncoder().encode(line).length<=75));
+console.log("DST gaps, repeated times, overnight overlap and calendar export passed.");
